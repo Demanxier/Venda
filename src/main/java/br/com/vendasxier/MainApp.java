@@ -30,8 +30,11 @@ public class MainApp {
                 case 1:
                     System.out.println("\n=== Lista de Produtos ===");
                     List<Produto> produtos = produtoRepository.getAllProdutos();
-                    if(produtos.isEmpty()) {
+                    if (produtos.isEmpty()) {
                         System.out.println("Nenhum produto cadastrado.");
+                    } else {
+                        produtos.forEach(p -> System.out.printf("[%s] %s - R$ %.2f (Estoque: %d)%n",
+                                p.getCodigo(), p.getNome(), p.getPreco(), p.getQuantidade()));
                     }
                     break;
                 case 2:
